@@ -1,0 +1,12 @@
+# Runtime dependencies for the Todo-List-Project
+# Install with:  pip install -r requirements.txt
+
+# --- Backend ---
+fastapi==0.111.0          # REST API framework
+uvicorn[standard]==0.29.0 # ASGI server
+sqlalchemy==2.0.31        # ORM
+
+# --- Frontend ---
+streamlit==1.35.0         # UI framework
+requests==2.32.3          # HTTP client (frontend → backend)
+pandas                    # For displaying tables in Streamlit

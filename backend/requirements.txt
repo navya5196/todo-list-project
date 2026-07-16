@@ -1,0 +1,4 @@
+# Backend requirements for Render deployment
+fastapi>=0.115.0
+uvicorn[standard]==0.29.0
+sqlalchemy==2.0.31

@@ -2,6 +2,7 @@
 
 import sys
 import os
+from contextlib import asynccontextmanager
 
 # Add backend directory to path so sibling/child modules resolve correctly
 sys.path.insert(0, os.path.dirname(__file__))
@@ -13,6 +14,17 @@ from database import init_db
 from routers import task_routes, history_routes
 
 # ------------------------------------------------------------------
+# Lifespan (replaces deprecated @app.on_event("startup"))
+# ------------------------------------------------------------------
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Initialise the database on startup."""
+    init_db()
+    yield
+
+
+# ------------------------------------------------------------------
 # App setup
 # ------------------------------------------------------------------
 
@@ -20,6 +32,7 @@ app = FastAPI(
     title="Todo List API",
     description="REST API for managing todo tasks with full history tracking.",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -29,12 +42,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-@app.on_event("startup")
-def startup_event():
-    init_db()
-
 
 # ------------------------------------------------------------------
 # Include Routers

@@ -1,9 +1,12 @@
 # utils.py - API communication wrappers for the Streamlit frontend
 
+import os
 import requests
 from typing import Any, Dict, List, Optional
 
-API_BASE = "http://localhost:8000"
+# Read backend URL from environment variable (set this on Streamlit Cloud)
+# Falls back to localhost for local development
+API_BASE = os.environ.get("BACKEND_URL", "http://localhost:8000")
 
 
 # ------------------------------------------------------------------
